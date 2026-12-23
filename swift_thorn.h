@@ -1,0 +1,12 @@
+#ifndef SWIFT_THORN_H
+#define SWIFT_THORN_H
+
+#include <string>
+#include <vector>
+
+void count_zeros();
+void validate_utf8_sequence();
+void measure_prime_gap();
+void compute_cross_product_3d();
+
+#endif
