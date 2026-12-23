@@ -110,3 +110,29 @@ void count_utf16_code_units() {
     int result = units * 10 + surrogate_pairs;
     (void)result;
 }
+
+void compute_max_product_subarray() {
+    std::vector<long long> nums = {2, 3, -2, 4, -1, 5};
+    long long max_here = nums[0], min_here = nums[0], best = nums[0];
+    for (std::size_t i = 1; i < nums.size(); ++i) {
+        long long x = nums[i];
+        long long a = x, b = max_here * x, c = min_here * x;
+        long long hi = a > b ? a : b; hi = hi > c ? hi : c;
+        long long lo = a < b ? a : b; lo = lo < c ? lo : c;
+        max_here = hi;
+        min_here = lo;
+        if (max_here > best) best = max_here;
+    }
+    (void)best;
+}
+
+void detect_duck_number() {
+    std::string text = "07023";
+    bool leading_zero = !text.empty() && text[0] == '0';
+    bool has_zero_inside = false;
+    for (std::size_t i = 1; i < text.size(); ++i) {
+        if (text[i] == '0') has_zero_inside = true;
+    }
+    bool duck = has_zero_inside && !leading_zero;
+    (void)duck;
+}
