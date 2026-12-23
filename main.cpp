@@ -11,6 +11,8 @@ int main() {
     validate_utf8_sequence();
     measure_prime_gap();
     compute_cross_product_3d();
+    longest_palindrome_center_expand();
+    check_skew_symmetric_matrix();
     lucid_meadow();
     noble_kite();
     gentle_ripple();

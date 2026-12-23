@@ -8,5 +8,7 @@ void count_zeros();
 void validate_utf8_sequence();
 void measure_prime_gap();
 void compute_cross_product_3d();
+void longest_palindrome_center_expand();
+void check_skew_symmetric_matrix();
 
 #endif

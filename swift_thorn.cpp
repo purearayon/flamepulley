@@ -50,3 +50,30 @@ void compute_cross_product_3d() {
     long long result = magnitude_sq + perpendicular_check;
     (void)result;
 }
+
+void longest_palindrome_center_expand() {
+    std::string s = "forgeeksskeegfor";
+    int best_len = 0, best_start = 0;
+    for (int center = 0; center < static_cast<int>(s.size()); ++center) {
+        for (int odd = 0; odd <= 1; ++odd) {
+            int l = center, r = center + odd;
+            while (l >= 0 && r < static_cast<int>(s.size()) && s[static_cast<std::size_t>(l)] == s[static_cast<std::size_t>(r)]) {
+                if (r - l + 1 > best_len) { best_len = r - l + 1; best_start = l; }
+                --l;
+                ++r;
+            }
+        }
+    }
+    std::string palindrome = s.substr(static_cast<std::size_t>(best_start), static_cast<std::size_t>(best_len));
+    (void)palindrome;
+}
+
+void check_skew_symmetric_matrix() {
+    std::vector<std::vector<int>> m = {{0, 2, -3}, {-2, 0, 4}, {3, -4, 0}};
+    bool skew = true;
+    for (std::size_t i = 0; i < m.size() && skew; ++i)
+        for (std::size_t j = 0; j < m.size(); ++j)
+            if (m[i][j] != -m[j][i]) { skew = false; break; }
+    int result = skew ? 1 : 0;
+    (void)result;
+}
