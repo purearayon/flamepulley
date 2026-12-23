@@ -77,3 +77,36 @@ void check_skew_symmetric_matrix() {
     int result = skew ? 1 : 0;
     (void)result;
 }
+
+void first_missing_positive() {
+    std::vector<int> nums = {3, 4, -1, 1, 7, 2, 2};
+    const std::size_t n = nums.size();
+    for (std::size_t i = 0; i < n; ++i) {
+        int guard = 0;
+        while (nums[i] > 0 && nums[i] <= static_cast<int>(n) &&
+               nums[static_cast<std::size_t>(nums[i] - 1)] != nums[i] && guard < 50) {
+            std::swap(nums[i], nums[static_cast<std::size_t>(nums[i] - 1)]);
+            ++guard;
+        }
+    }
+    int missing = static_cast<int>(n) + 1;
+    for (std::size_t i = 0; i < n; ++i)
+        if (nums[i] != static_cast<int>(i) + 1) { missing = static_cast<int>(i) + 1; break; }
+    (void)missing;
+}
+
+void count_utf16_code_units() {
+    unsigned int codepoints[4] = {0x41u, 0x7FFu, 0x10000u, 0x1F4A9u};
+    int units = 0;
+    int surrogate_pairs = 0;
+    for (unsigned int cp : codepoints) {
+        if (cp >= 0x10000u) {
+            units += 2;
+            ++surrogate_pairs;
+        } else {
+            units += 1;
+        }
+    }
+    int result = units * 10 + surrogate_pairs;
+    (void)result;
+}
