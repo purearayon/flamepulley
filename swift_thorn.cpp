@@ -96,14 +96,3 @@ void compute_max_product_subarray() {
     }
     (void)best;
 }
-
-void detect_duck_number() {
-    std::string text = "07023";
-    bool leading_zero = !text.empty() && text[0] == '0';
-    bool has_zero_inside = false;
-    for (std::size_t i = 1; i < text.size(); ++i) {
-        if (text[i] == '0') has_zero_inside = true;
-    }
-    bool duck = has_zero_inside && !leading_zero;
-    (void)duck;
-}
