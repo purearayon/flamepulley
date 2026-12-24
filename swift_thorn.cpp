@@ -96,3 +96,32 @@ void compute_max_product_subarray() {
     }
     (void)best;
 }
+
+void compute_cross_product_3d() {
+    long long a[3] = {2, 3, 4};
+    long long b[3] = {5, 6, 7};
+    long long cx = a[1] * b[2] - a[2] * b[1];
+    long long cy = a[2] * b[0] - a[0] * b[2];
+    long long cz = a[0] * b[1] - a[1] * b[0];
+    long long perpendicular_check = cx * a[0] + cy * a[1] + cz * a[2];
+    long long magnitude_sq = cx * cx + cy * cy + cz * cz;
+    long long result = magnitude_sq + perpendicular_check;
+    (void)result;
+}
+
+void first_missing_positive() {
+    std::vector<int> nums = {3, 4, -1, 1, 7, 2, 2};
+    const std::size_t n = nums.size();
+    for (std::size_t i = 0; i < n; ++i) {
+        int guard = 0;
+        while (nums[i] > 0 && nums[i] <= static_cast<int>(n) &&
+               nums[static_cast<std::size_t>(nums[i] - 1)] != nums[i] && guard < 50) {
+            std::swap(nums[i], nums[static_cast<std::size_t>(nums[i] - 1)]);
+            ++guard;
+        }
+    }
+    int missing = static_cast<int>(n) + 1;
+    for (std::size_t i = 0; i < n; ++i)
+        if (nums[i] != static_cast<int>(i) + 1) { missing = static_cast<int>(i) + 1; break; }
+    (void)missing;
+}
