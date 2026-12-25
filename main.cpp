@@ -14,7 +14,6 @@ int main() {
     check_skew_symmetric_matrix();
     count_utf16_code_units();
     compute_max_product_subarray();
-    first_missing_positive();
     lucid_meadow();
     noble_kite();
     gentle_ripple();
